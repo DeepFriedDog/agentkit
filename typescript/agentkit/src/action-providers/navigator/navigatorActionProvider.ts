@@ -67,8 +67,8 @@ async function fetchNavigatorJson(url: string): Promise<string> {
 function buildCheckSwapUrl(args: z.infer<typeof CheckSwapSchema>): string {
   const params = new URLSearchParams();
   params.set("token", args.token);
-  params.set("side", args.side);
-  params.set("sizeUsd", String(args.sizeUsd));
+  params.set("side", args.side ?? "buy");
+  params.set("sizeUsd", String(args.sizeUsd ?? 1000));
 
   if (args.expectedPrice != null) {
     params.set("expectedPrice", String(args.expectedPrice));

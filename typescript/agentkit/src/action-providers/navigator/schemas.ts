@@ -13,15 +13,10 @@ export const CheckSwapSchema = z
     side: z
       .enum(["buy", "sell"])
       .nullable()
-      .transform(val => val ?? "buy")
       .describe(
         "buy = spend USDC to receive the token; sell = sell the token for USDC (default: buy)",
       ),
-    sizeUsd: z
-      .number()
-      .nullable()
-      .transform(val => val ?? 1000)
-      .describe("Swap size in USD (default 1000, max 100000)"),
+    sizeUsd: z.number().nullable().describe("Swap size in USD (default 1000, max 100000)"),
     expectedPrice: z.number().nullable().describe("Optional expected price per token in USDC"),
     maxSlippageBps: z
       .number()

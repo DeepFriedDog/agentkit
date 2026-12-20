@@ -1,5 +1,7 @@
+import { z } from "zod";
 import { navigatorActionProvider } from "./navigatorActionProvider";
 import { NAVIGATOR_BASE_URL } from "./constants";
+import { CheckSwapSchema, GetFairValueSchema } from "./schemas";
 
 describe("NavigatorActionProvider", () => {
   const fetchMock = jest.fn();
@@ -109,6 +111,24 @@ describe("NavigatorActionProvider", () => {
       expect(JSON.parse(result).verdict).toBe("block");
       expect(fetchMock).toHaveBeenCalledWith(
         `${NAVIGATOR_BASE_URL}/api/guard?token=TSLAc&side=sell&sizeUsd=1000`,
+      );
+    });
+
+    it("should default side to buy and sizeUsd to 1000 when they are null", async () => {
+      mockOkResponse({ verdict: "ok" });
+
+      await provider.checkSwap({
+        token: "NVDAc",
+        side: null,
+        sizeUsd: null,
+        expectedPrice: null,
+        maxSlippageBps: null,
+        okBps: null,
+        warnBps: null,
+      });
+
+      expect(fetchMock).toHaveBeenCalledWith(
+        `${NAVIGATOR_BASE_URL}/api/guard?token=NVDAc&side=buy&sizeUsd=1000`,
       );
     });
 
@@ -224,6 +244,35 @@ describe("NavigatorActionProvider", () => {
   describe("supportsNetwork", () => {
     it("should always return true as the API is network-agnostic", () => {
       expect(provider.supportsNetwork()).toBe(true);
+    });
+  });
+
+  describe("JSON schema", () => {
+    it("should convert CheckSwapSchema and GetFairValueSchema to JSON Schema without throwing", () => {
+      expect(() => z.toJSONSchema(CheckSwapSchema)).not.toThrow();
+      expect(() => z.toJSONSchema(GetFairValueSchema)).not.toThrow();
+
+      const checkSwapSchema = z.toJSONSchema(CheckSwapSchema);
+      const fairValueSchema = z.toJSONSchema(GetFairValueSchema);
+
+      expect(checkSwapSchema).toEqual(
+        expect.objectContaining({
+          type: "object",
+          properties: expect.objectContaining({
+            token: expect.any(Object),
+            side: expect.any(Object),
+            sizeUsd: expect.any(Object),
+          }),
+        }),
+      );
+      expect(fairValueSchema).toEqual(
+        expect.objectContaining({
+          type: "object",
+          properties: expect.objectContaining({
+            symbol: expect.any(Object),
+          }),
+        }),
+      );
     });
   });
 });
