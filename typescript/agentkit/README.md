@@ -520,6 +520,19 @@ const agent = createAgent({
 </table>
 </details>
 <details>
+<summary><strong>NAVigator</strong></summary>
+<table width="100%">
+<tr>
+    <td width="200"><code>check_swap</code></td>
+    <td width="768">Checks a Coinbase tokenized-stock swap on Base against 24/7 fair value and returns an ok, warn, or block verdict with executable quote and spread details.</td>
+</tr>
+<tr>
+    <td width="200"><code>get_fair_value</code></td>
+    <td width="768">Fetches the 24/7 fair-value record for a Coinbase tokenized stock on Base, including pool price, gap in bps, and issuer NAV.</td>
+</tr>
+</table>
+</details>
+<details>
 <summary><strong>Onramp</strong></summary>
 <table width="100%">
 <tr>
